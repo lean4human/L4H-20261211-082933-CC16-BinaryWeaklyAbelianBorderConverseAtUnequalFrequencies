@@ -24,6 +24,30 @@
           "value": "解决此问可判定有界弱阿贝尔周期性及对两条有理支撑直线的有界间隔访问，是否足以保证不等频二元词的每个充分长因子都有弱阿贝尔边框。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial prefix may be empty. Blocks and border pieces are nonempty. A whole-word suffix of the same frequency as a proper prefix can be replaced by its proper complementary suffix. A strip may have coincident boundaries.",
+        "correspondence": {
+          "conclusion": "For each word meeting both hypotheses there is a finite bound above which every factor is weakly abelian bordered. Equivalently, the distinct nonempty unbordered factors form a finite set.",
+          "correspondence": "The binary frequency comparisons use cross products on counts of one. The signed prefix heights, rational strip, separate contact windows and factor witnesses follow the original definitions.",
+          "definitions": "Sections One and Two define weak abelian borders, frequencies, contiguous factors, bounded weak abelian periodicity, and the binary graph.",
+          "hypotheses": "The target requires consecutive bounded nonempty blocks with common unequal letter frequencies, and a rational parallel strip with bounded gaps between visits to each boundary.",
+          "reviewer": "site-review-xatoY6RoZdc0C4-XYu2-UKgaWw6CSlVgbjydH8u1uDc",
+          "scope": "The review covers the original authors’ explicitly posed unequal frequency binary case. General Question Two and the equal frequency binary result have distinct scopes.",
+          "source_statement": "Section Three, Remark One after Theorem Two, asks the binary converse outside the equal frequency case. Section Seven links it to Question Two."
+        },
+        "dependencies": "Mathlib supplies standard arithmetic, finite sums and basic types. The mathematical definitions are anchored in Sections One through Three of the original paper.",
+        "domains": "Words are sequences indexed by natural numbers over the two-element alphabet. Cuts, lengths, starts and gaps are natural numbers. The geometric witnesses are rational.",
+        "evidence": {
+          "audit_sha256": "0b9da3ee476242ded5ed826964add3e46ba444f76df5e68bacf2e8a5484101fd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "760ca0473f8916d5ce492b3a85ff6cfa135c11e89cfefbd6646c9efc2f9086b9"
+        },
+        "nonvacuity": "The infinite repeat of zero, zero, one has common block frequencies and unequal letter frequencies. Its prefix graph repeatedly touches both rational boundaries.",
+        "preparer": "site-publication-c1e939db42849f6395a78c74b80a4e207ed31ce9",
+        "reviewer": "site-review-xatoY6RoZdc0C4-XYu2-UKgaWw6CSlVgbjydH8u1uDc",
+        "source_sha256": "a9dff636da24d6290e9f4f83483ae2fc24430f2c6a64f05222485c7c826a51e3",
+        "target_digest": "d553aa51ba58c0ae0339ad649bd30500ab421d037fa195d620c702f20f5120f7"
+      },
       "source": {
         "authors": [
           "Émilie Charlier",
@@ -37,7 +61,7 @@
         "revision": "c1e939db42849f6395a78c74b80a4e207ed31ce9",
         "sha256": "a9dff636da24d6290e9f4f83483ae2fc24430f2c6a64f05222485c7c826a51e3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d553aa51ba58c0ae0339ad649bd30500ab421d037fa195d620c702f20f5120f7"
     }
   }
