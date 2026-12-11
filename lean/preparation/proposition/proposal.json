@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $w$ be a right-infinite word over $\\{0,1\\}$ satisfying the assumptions below. For a finite nonempty word $v$, the frequency of a letter $a$ is $|v|_a/|v|$, where $|v|_a$ counts occurrences of $a$ in $v$.",
+      "id": "binary-word-and-frequency",
+      "lean_fragment": "∀ w : ℕ → Fin 2,\n    let countOne : ℕ → ℕ → ℕ := fun start length =>\n      Finset.sum (Finset.range length) (fun offset =>\n        if w (start + offset) = (1 : Fin 2) then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite nonempty word is weakly abelian bordered if it has a nonempty proper prefix and a nonempty proper suffix with the same frequency of each letter. The two lengths may differ and the two pieces may overlap.",
+      "id": "weak-abelian-border",
+      "lean_fragment": "∃ prefixLength suffixLength : ℕ,\n          0 < prefixLength ∧ prefixLength < length ∧\n          0 < suffixLength ∧ suffixLength < length ∧\n          countOne start prefixLength * suffixLength =\n            countOne (start + (length - suffixLength)) suffixLength * prefixLength",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The word is bounded weakly abelian periodic with unequal letter frequencies. It admits a factorization $w=u v_1v_2\\cdots$ into a finite, possibly empty prefix $u$ and consecutive nonempty blocks $v_i$. There is a common integer bound $B$ with $|v_i|\\le B$ for every $i\\ge 1$.",
+      "id": "bounded-block-decomposition",
+      "lean_fragment": "let boundedUnequalPeriodicity : Prop :=\n      ∃ (cut : ℕ → ℕ) (blockBound : ℕ),\n        let blockLength : ℕ → ℕ := fun i => cut (i + 1) - cut i\n        let blockOnes : ℕ → ℕ := fun i => countOne (cut i) (blockLength i)\n        (∀ i, cut i < cut (i + 1) ∧ blockLength i ≤ blockBound) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $a\\in\\{0,1\\}$ the ratio $|v_i|_a/|v_i|$ is a value $\\rho_a$ independent of $i$, and $\\rho_0\\ne\\rho_1$.",
+      "id": "shared-unequal-frequencies",
+      "lean_fragment": "(∀ i j, blockOnes i * blockLength j = blockOnes j * blockLength i) ∧\n        2 * blockOnes 0 ≠ blockLength 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Draw the graph of $w$ by joining successive vertices $(n,g_w(n))$, where $w[1..n]$ is its length-$n$ prefix and\n\\[ g_w(n)=|w[1..n]|_1-|w[1..n]|_0, \\qquad g_w(0)=0. \\]",
+      "id": "prefix-graph-height",
+      "lean_fragment": "let height : ℕ → ℚ := fun n => 2 * (countOne 0 n : ℚ) - (n : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There are rational numbers $\\alpha,\\beta_-,\\beta_+$ such that the graph lies between the lines $y=\\alpha x+\\beta_-$ and $y=\\alpha x+\\beta_+$. Equivalently,\n\\[ \\alpha n+\\beta_-\\le g_w(n)\\le \\alpha n+\\beta_+ \\qquad\\text{for every } n\\ge 0. \\]",
+      "id": "rational-parallel-strip",
+      "lean_fragment": "∃ (slope lower upper : ℚ) (lowerGap upperGap : ℕ),\n        (∀ n : ℕ, slope * (n : ℚ) + lower ≤ height n ∧\n          height n ≤ slope * (n : ℚ) + upper) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both lines are visited with bounded gaps. There exist nonnegative integers $D_-$ and $D_+$ such that, for every integer $n\\ge 0$, there are integers $i,j$ satisfying\n\\[\n\\begin{aligned}\n n\\le i\\le n+D_- &\\qquad\\text{and}\\qquad g_w(i)=\\alpha i+\\beta_-,\\\\\n n\\le j\\le n+D_+ &\\qquad\\text{and}\\qquad g_w(j)=\\alpha j+\\beta_+ .\n\\end{aligned}\n\\]",
+      "id": "bounded-visits-to-both-lines",
+      "lean_fragment": "(∀ n : ℕ, ∃ i : ℕ, n ≤ i ∧ i ≤ n + lowerGap ∧\n          height i = slope * (i : ℚ) + lower) ∧\n        (∀ n : ℕ, ∃ j : ℕ, n ≤ j ∧ j ≤ n + upperGap ∧\n          height j = slope * (j : ℚ) + upper)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist an integer $L\\ge 0$ such that every factor of $w$ of length greater than $L$ is weakly abelian bordered? Equivalently, must $w$ have only finitely many distinct nonempty weakly abelian unbordered factors?",
+      "id": "converse-and-finite-obstructions",
+      "lean_fragment": "boundedUnequalPeriodicity → boundedStripVisits →\n      ∃ lengthBound : ℕ, ∀ start length : ℕ, lengthBound < length →\n        ∃ prefixLength suffixLength : ℕ,\n          0 < prefixLength ∧ prefixLength < length ∧\n          0 < suffixLength ∧ suffixLength < length ∧\n          countOne start prefixLength * suffixLength =\n            countOne (start + (length - suffixLength)) suffixLength * prefixLength",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c1e939db42849f6395a78c74b80a4e207ed31ce9",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the binary alphabet and specifies the block decomposition, graph contacts, and border witnesses. Each word has a single proposed bound on the lengths of its unbordered factors.",
+      "credit": "Émilie Charlier, Tero Harju, Svetlana Puzynina, and Luca Q. Zamboni explicitly asked about the unequal frequency binary case and proved the equal frequency case in the remark after Theorem Two.",
+      "motivation": "The paper connects weak abelian borders with bounded weak abelian periodicity and recurrent contacts with supporting lines. The binary case with unequal letter frequencies asks whether these conditions force a weak abelian border in every sufficiently long factor.",
+      "statement": "Let $w$ be a right-infinite word over $\\{0,1\\}$ satisfying the assumptions below. For a finite nonempty word $v$, the frequency of a letter $a$ is $|v|_a/|v|$, where $|v|_a$ counts occurrences of $a$ in $v$. A finite nonempty word is weakly abelian bordered if it has a nonempty proper prefix and a nonempty proper suffix with the same frequency of each letter. The two lengths may differ and the two pieces may overlap.\n\nDoes there exist an integer $L\\ge 0$ such that every factor of $w$ of length greater than $L$ is weakly abelian bordered? Equivalently, must $w$ have only finitely many distinct nonempty weakly abelian unbordered factors?",
+      "title": "Binary converse for weakly abelian borders at unequal frequencies"
+    },
+    "zh": {
+      "contribution": "形式化固定二元字母表，并明确分块、折线与边框的条件。所问结论对每个词给出统一的长度界，超过界的所有因子都有弱阿贝尔边框。",
+      "credit": "Émilie Charlier、Tero Harju、Svetlana Puzynina 和 Luca Q. Zamboni 在定理二之后的备注一中证明了等频二元情形，并明确提出不等频二元情形。",
+      "motivation": "原论文把弱阿贝尔边框同有界弱阿贝尔周期性及支撑直线的反复接触联系起来。本题问两字母频率不同时，这些条件能否保证每个充分长的因子都有弱阿贝尔边框。",
+      "statement": "设 $w$ 是字母表 $\\{0,1\\}$ 上满足下列假设的右无限词。对于非空有限词 $v$，字母 $a$ 的频率是 $|v|_a/|v|$，其中 $|v|_a$ 表示 $a$ 在 $v$ 中的出现次数。若一个非空有限词有一个非空真前缀和一个非空真后缀，且每个字母在二者中的频率都相同，则称该词有弱阿贝尔边框。前后缀长度可以不同，也可以重叠。\n\n是否存在整数 $L\\ge 0$，使得 $w$ 中每个长度大于 $L$ 的因子都有弱阿贝尔边框？等价地，$w$ 是否只有有限多个不同的非空弱阿贝尔无边框因子？",
+      "title": "不等频二元词的弱阿贝尔边框逆命题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-082933-CC16-BinaryWeaklyAbelianBorderConverseAtUnequalFrequencies",
+  "review_scope": {
+    "boundary_cases": "The initial prefix may be empty. Blocks and border pieces are nonempty. A whole-word suffix of the same frequency as a proper prefix can be replaced by its proper complementary suffix. A strip may have coincident boundaries.",
+    "correspondence": {
+      "conclusion": "For each word meeting both hypotheses there is a finite bound above which every factor is weakly abelian bordered. Equivalently, the distinct nonempty unbordered factors form a finite set.",
+      "correspondence": "The binary frequency comparisons use cross products on counts of one. The signed prefix heights, rational strip, separate contact windows and factor witnesses follow the original definitions.",
+      "definitions": "Sections One and Two define weak abelian borders, frequencies, contiguous factors, bounded weak abelian periodicity, and the binary graph.",
+      "hypotheses": "The target requires consecutive bounded nonempty blocks with common unequal letter frequencies, and a rational parallel strip with bounded gaps between visits to each boundary.",
+      "reviewer": "site-review-xatoY6RoZdc0C4-XYu2-UKgaWw6CSlVgbjydH8u1uDc",
+      "scope": "The review covers the original authors’ explicitly posed unequal frequency binary case. General Question Two and the equal frequency binary result have distinct scopes.",
+      "source_statement": "Section Three, Remark One after Theorem Two, asks the binary converse outside the equal frequency case. Section Seven links it to Question Two."
+    },
+    "dependencies": "Mathlib supplies standard arithmetic, finite sums and basic types. The mathematical definitions are anchored in Sections One through Three of the original paper.",
+    "domains": "Words are sequences indexed by natural numbers over the two-element alphabet. Cuts, lengths, starts and gaps are natural numbers. The geometric witnesses are rational.",
+    "nonvacuity": "The infinite repeat of zero, zero, one has common block frequencies and unequal letter frequencies. Its prefix graph repeatedly touches both rational boundaries.",
+    "preparer": "site-publication-c1e939db42849f6395a78c74b80a4e207ed31ce9",
+    "reviewer": "site-review-xatoY6RoZdc0C4-XYu2-UKgaWw6CSlVgbjydH8u1uDc",
+    "source_sha256": "a9dff636da24d6290e9f4f83483ae2fc24430f2c6a64f05222485c7c826a51e3",
+    "target_digest": "d553aa51ba58c0ae0339ad649bd30500ab421d037fa195d620c702f20f5120f7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Émilie Charlier",
+      "Tero Harju",
+      "Svetlana Puzynina",
+      "Luca Q. Zamboni"
+    ],
+    "locator": "Section Three, Remark One after Theorem Two, PDF pages six and seven. See also Section Seven, the discussion of Question Two, PDF page thirteen.",
+    "path": "README.md",
+    "prior_credit": "Charlier, Harju, Puzynina, and Zamboni proved the equal-frequency binary case and explicitly left the unequal-frequency case open in the remark after Theorem Two.",
+    "revision": "c1e939db42849f6395a78c74b80a4e207ed31ce9",
+    "sha256": "a9dff636da24d6290e9f4f83483ae2fc24430f2c6a64f05222485c7c826a51e3"
+  },
+  "source_digest": "a9dff636da24d6290e9f4f83483ae2fc24430f2c6a64f05222485c7c826a51e3",
+  "sources": {
+    "README.md": {
+      "sha256": "a9dff636da24d6290e9f4f83483ae2fc24430f2c6a64f05222485c7c826a51e3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ w : ℕ → Fin 2,\n    let countOne : ℕ → ℕ → ℕ := fun start length =>\n      Finset.sum (Finset.range length) (fun offset =>\n        if w (start + offset) = (1 : Fin 2) then 1 else 0)\n    let height : ℕ → ℚ := fun n => 2 * (countOne 0 n : ℚ) - (n : ℚ)\n    let boundedUnequalPeriodicity : Prop :=\n      ∃ (cut : ℕ → ℕ) (blockBound : ℕ),\n        let blockLength : ℕ → ℕ := fun i => cut (i + 1) - cut i\n        let blockOnes : ℕ → ℕ := fun i => countOne (cut i) (blockLength i)\n        (∀ i, cut i < cut (i + 1) ∧ blockLength i ≤ blockBound) ∧\n        (∀ i j, blockOnes i * blockLength j = blockOnes j * blockLength i) ∧\n        2 * blockOnes 0 ≠ blockLength 0\n    let boundedStripVisits : Prop :=\n      ∃ (slope lower upper : ℚ) (lowerGap upperGap : ℕ),\n        (∀ n : ℕ, slope * (n : ℚ) + lower ≤ height n ∧\n          height n ≤ slope * (n : ℚ) + upper) ∧\n        (∀ n : ℕ, ∃ i : ℕ, n ≤ i ∧ i ≤ n + lowerGap ∧\n          height i = slope * (i : ℚ) + lower) ∧\n        (∀ n : ℕ, ∃ j : ℕ, n ≤ j ∧ j ≤ n + upperGap ∧\n          height j = slope * (j : ℚ) + upper)\n    boundedUnequalPeriodicity → boundedStripVisits →\n      ∃ lengthBound : ℕ, ∀ start length : ℕ, lengthBound < length →\n        ∃ prefixLength suffixLength : ℕ,\n          0 < prefixLength ∧ prefixLength < length ∧\n          0 < suffixLength ∧ suffixLength < length ∧\n          countOne start prefixLength * suffixLength =\n            countOne (start + (length - suffixLength)) suffixLength * prefixLength\n",
+    "state": "preparing",
+    "target_digest": "d553aa51ba58c0ae0339ad649bd30500ab421d037fa195d620c702f20f5120f7"
+  },
+  "target_id": "proposition"
+}

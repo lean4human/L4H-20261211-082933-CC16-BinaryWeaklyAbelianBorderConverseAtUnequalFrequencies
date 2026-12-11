@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The count of an empty word is zero and is used for the graph origin. Frequency ratios apply only to nonempty words.",
+      "clause": "binary-word-and-frequency",
+      "conclusion": "The common counting function supplies the frequency data for the hypotheses and the border condition.",
+      "definitions": "The finite sum counts ones at exactly the offsets of the factor. Subtracting that count from the length counts zeros.",
+      "dependencies": "Section Two gives the domain, factors and letter frequencies. The encoding uses finite sums and the two-element finite type.",
+      "hypotheses": "The alphabet is fixed to zero and one. Block and border lengths must be positive whenever used as denominators.",
+      "nonvacuity": "The infinite repetition of zero, zero, one is a word in the domain and it contains both letters.",
+      "quantifiers": "The proposition ranges over every right-infinite word on the two-letter alphabet. The count takes an arbitrary start and a finite length.",
+      "scope_and_credit": "The domain agrees with the four authors’ binary Theorem Two and Remark One. General Question Two ranges over finite alphabet sizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the whole word is used as suffix, a proper prefix of the same frequency leaves a nonempty proper complementary suffix of that frequency, by subtracting counts.",
+      "clause": "weak-abelian-border",
+      "conclusion": "The witnesses give a weak abelian border. The pieces may overlap and their absolute counts may differ.",
+      "definitions": "The prefix starts at the factor start. The suffix begins at the factor start plus the factor length minus the suffix length. Cross multiplication compares their frequencies of one.",
+      "dependencies": "Sections One and Two supply the border and frequency definitions. Positivity makes cross multiplication equivalent to ratio equality.",
+      "hypotheses": "Both pieces have positive lengths strictly below the full length. Equality for the letter one implies equality for zero by binary complementation.",
+      "nonvacuity": "For a concrete factor, the word zero, zero, one, zero has a one-letter prefix and suffix of the same frequency.",
+      "quantifiers": "Each sufficiently long factor has its own existential prefix length and suffix length. The choice allows the lengths to differ.",
+      "scope_and_credit": "This is the authors’ weak abelian border. Its common frequency is left free, as it is in the proposed converse.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cut can be zero. The first block is nonempty, so the length bound is automatically positive.",
+      "clause": "bounded-block-decomposition",
+      "conclusion": "The cut condition expresses ultimate weak abelian periodicity with one common upper bound on consecutive block lengths, once the frequency clause is included.",
+      "definitions": "The first cut measures the finite initial prefix. Each block starts at its cut and ends before the next cut.",
+      "dependencies": "Definition One and the bound immediately after it in Section Two give the decomposition. Strict increase justifies each natural subtraction.",
+      "hypotheses": "Strict increase gives positive block lengths and unbounded cuts, so the consecutive blocks cover the entire tail.",
+      "nonvacuity": "For the repetition of zero, zero, one the cuts are successive multiples of three and the block bound is three.",
+      "quantifiers": "For each word satisfying the hypothesis there exist a sequence of cuts and one natural bound. Every adjacent cut difference is subject to that bound.",
+      "scope_and_credit": "This block condition is part of the authors’ original binary converse and permits blocks of different lengths and contents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Frequencies zero and one are admissible over a fixed binary alphabet. No strict positivity of the letter frequencies is assumed.",
+      "clause": "shared-unequal-frequencies",
+      "conclusion": "The common block frequencies are the infinite word’s prefix frequency limits. Their inequality therefore expresses the unequal-frequency restriction of the paper.",
+      "definitions": "In a binary block, the zero frequency is one minus the frequency of one. The two frequencies coincide exactly when twice the count of ones equals the block length.",
+      "dependencies": "Section Two defines both finite and limiting frequencies and bounded weak abelian periodicity. Remark One singles out their equal-frequency case.",
+      "hypotheses": "The blocks are nonempty. The uniform bound keeps the unfinished terminal block bounded, so only complete blocks contribute to the limiting frequency, up to an error tending to zero.",
+      "nonvacuity": "The repeating block zero, zero, one has two zeros and one one, so its two limiting frequencies differ.",
+      "quantifiers": "All pairs of block indices are compared. The inequality of the two letter frequencies is tested using the first block and hence governs every block.",
+      "scope_and_credit": "The original authors give the equal-frequency result and explicitly pose the remaining unequal-frequency case in Remark One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty prefix gives the origin. Rational arithmetic before subtraction preserves negative heights.",
+      "clause": "prefix-graph-height",
+      "conclusion": "The resulting vertices determine the polyline used by the binary geometric hypothesis when consecutive vertices are joined.",
+      "definitions": "A zero contributes negative one, and a one contributes positive one. The signed count difference is twice the count of one minus the prefix length.",
+      "dependencies": "Section Two specifies the origin, step vectors and linear interpolation. The Lean height uses the same two-element count.",
+      "hypotheses": "The manuscript gives one-based letters and Lean gives zero-based offsets. The two conventions count the same prefix.",
+      "nonvacuity": "The first two zeros of the repeating block zero, zero, one give a vertex at height negative two.",
+      "quantifiers": "The graph has one vertex at each nonnegative integer prefix length. The height formula applies to them all.",
+      "scope_and_credit": "The graph is the binary graph defined by the original authors and used in Theorem Two and Remark One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities at the origin imply the ordering of the intercepts. A strip of zero width satisfies the weak inequalities when the graph lies on that line.",
+      "clause": "rational-parallel-strip",
+      "conclusion": "In combination with recurrent contacts, the lower and upper bounds are rational supporting lines for the binary graph.",
+      "definitions": "Both affine functions use the same slope. The lower intercept and upper intercept are matched to their respective inequalities.",
+      "dependencies": "Section Three describes the common-slope strip and rationality. With a rational slope, any lattice contact forces a rational intercept.",
+      "hypotheses": "The height lies between the two affine values at every vertex. Affine interpolation gives the bounds throughout each segment.",
+      "nonvacuity": "For the repeat of zero, zero, one, the slope is negative one third, with intercepts negative four thirds and zero.",
+      "quantifiers": "There exist one rational slope and two rational intercepts chosen for the word. The two weak bounds hold at every prefix length.",
+      "scope_and_credit": "These are the two bounding lines used in the authors’ binary converse, the geometric counterpart of the more general conditions in Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An initial delay is covered by increasing the bound if necessary. An interior contact along a segment forces both endpoints to lie on that boundary since the graph stays on one side.",
+      "clause": "bounded-visits-to-both-lines",
+      "conclusion": "The two contact conditions give bounded gaps on both sides. Contacts can occur at different indices and the window sizes may differ.",
+      "definitions": "The windows are closed at both ends. A contact witness has height equal to the affine function for the specified side.",
+      "dependencies": "Theorem Two and Remark One describe points on each bound with bounded gaps. Their recurrent visits are equivalent to the natural forward-window quantifiers.",
+      "hypotheses": "The contacts use the same slope as the strip and the matching lower and upper intercepts. Each side has its own uniform window size.",
+      "nonvacuity": "For the repeat of zero, zero, one, the upper line is reached at multiples of three and the lower line at indices two more than a multiple of three. Each window can use bound two.",
+      "quantifiers": "After choosing the two natural bounds, each natural starting index has a lower-line witness in its lower window and an upper-line witness in its upper window.",
+      "scope_and_credit": "These visits are the bounded-gap requirement on both rational supporting lines in the original binary question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The manuscript’s strict bound and the paper’s inclusive cutoff differ by one for integer lengths. Length zero plays no role in the test.",
+      "clause": "converse-and-finite-obstructions",
+      "conclusion": "Finitely many distinct unbordered factors yield a maximum length or the zero bound. A length bound leaves only finitely many candidate shorter words over the binary alphabet.",
+      "definitions": "A factor is contiguous and determined by a start and length. Weak abelian unborderedness is the absence of the specified prefix and suffix.",
+      "dependencies": "The implication uses the earlier block, graph and border clauses. Its direction is the converse of Theorem Two, as asked in Remark One and Section Seven.",
+      "hypotheses": "The two antecedents are bounded weak abelian periodicity with unequal frequencies and recurrent visits to both rational supporting lines.",
+      "nonvacuity": "The repeating word zero, zero, one satisfies both hypotheses with the given cuts and strip, so the implication has an inhabited domain of application.",
+      "quantifiers": "For every word meeting the two assumptions there exists a single length bound depending on the word. Every start and every length above that bound must then admit a border.",
+      "scope_and_credit": "The original authors explicitly ask this case. The archived three-letter disproof resolves general Question Two, while the fixed binary unequal-frequency proposition has no matching declaration in the recorded evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "760ca0473f8916d5ce492b3a85ff6cfa135c11e89cfefbd6646c9efc2f9086b9",
+  "repository": "lean4human/L4H-20261211-082933-CC16-BinaryWeaklyAbelianBorderConverseAtUnequalFrequencies",
+  "reviewer_operation": "site-review-xatoY6RoZdc0C4-XYu2-UKgaWw6CSlVgbjydH8u1uDc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses cover the binary domain and letter frequencies, the weak abelian border, the bounded decomposition and unequal frequencies, the signed prefix graph and rational strip, visits to both boundaries, and the converse with a uniform length bound for each word. The authors explicitly pose this case in Remark One after Theorem Two and refer to Question Two. The same remark solves the equal frequency case. The fixed upstream refutation of the general question uses a ternary word, so the binary unequal frequency converse remains the proof obligation under review.",
+  "source_digest": "a9dff636da24d6290e9f4f83483ae2fc24430f2c6a64f05222485c7c826a51e3",
+  "target_id": "proposition"
+}
