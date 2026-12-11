@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-082933-CC16-BinaryWeaklyAbelianBorderConverseAtUnequalFrequencies",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $w$ be a right-infinite word over $\\{0,1\\}$ satisfying the assumptions below. For a finite nonempty word $v$, the frequency of a letter $a$ is $|v|_a/|v|$, where $|v|_a$ counts occurrences of $a$ in $v$. A finite nonempty word is weakly abelian bordered if it has a nonempty proper prefix and a nonempty proper suffix with the same frequency of each letter. The two lengths may differ and the two pieces may overlap.\n\nDoes there exist an integer $L\\ge 0$ such that every factor of $w$ of length greater than $L$ is weakly abelian bordered? Equivalently, must $w$ have only finitely many distinct nonempty weakly abelian unbordered factors?",
+          "title": "Binary converse for weakly abelian borders at unequal frequencies",
+          "value": "A resolution would determine whether bounded weak abelian periodicity and recurrent visits to both rational supporting lines force weak abelian borders in all sufficiently long binary factors at unequal frequencies."
+        },
+        "zh": {
+          "statement": "设 $w$ 是字母表 $\\{0,1\\}$ 上满足下列假设的右无限词。对于非空有限词 $v$，字母 $a$ 的频率是 $|v|_a/|v|$，其中 $|v|_a$ 表示 $a$ 在 $v$ 中的出现次数。若一个非空有限词有一个非空真前缀和一个非空真后缀，且每个字母在二者中的频率都相同，则称该词有弱阿贝尔边框。前后缀长度可以不同，也可以重叠。\n\n是否存在整数 $L\\ge 0$，使得 $w$ 中每个长度大于 $L$ 的因子都有弱阿贝尔边框？等价地，$w$ 是否只有有限多个不同的非空弱阿贝尔无边框因子？",
+          "title": "不等频二元词的弱阿贝尔边框逆命题",
+          "value": "解决此问可判定有界弱阿贝尔周期性及对两条有理支撑直线的有界间隔访问，是否足以保证不等频二元词的每个充分长因子都有弱阿贝尔边框。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Émilie Charlier",
+          "Tero Harju",
+          "Svetlana Puzynina",
+          "Luca Q. Zamboni"
+        ],
+        "locator": "Section Three, Remark One after Theorem Two, PDF pages six and seven. See also Section Seven, the discussion of Question Two, PDF page thirteen.",
+        "path": "README.md",
+        "prior_credit": "Charlier, Harju, Puzynina, and Zamboni proved the equal-frequency binary case and explicitly left the unequal-frequency case open in the remark after Theorem Two.",
+        "revision": "c1e939db42849f6395a78c74b80a4e207ed31ce9",
+        "sha256": "a9dff636da24d6290e9f4f83483ae2fc24430f2c6a64f05222485c7c826a51e3"
+      },
+      "state": "preparing",
+      "target_digest": "d553aa51ba58c0ae0339ad649bd30500ab421d037fa195d620c702f20f5120f7"
+    }
+  }
 }
